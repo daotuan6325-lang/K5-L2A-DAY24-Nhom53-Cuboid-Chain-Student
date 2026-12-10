@@ -25,7 +25,7 @@ Các ảnh camera/BEV chỉ được xem trên máy local và không đưa vào 
 | --- | ---: | --- | --- |
 | L1 | 29 | 0 | Cần quét E5 trên frame, nhất là `s01f30` |
 | L2 | 30 | 1 trên `s02f04`, CVAT #4034: `E7/R_CENTER_OFFSET` | Đáy đã sửa theo nền ước lượng. Cụm điểm trong hộp chỉ phủ một phần vật bị che; chưa đủ căn cứ dời tâm. Bảng Gold lịch sử ghi Truck nhưng ảnh tại vùng chiếu bị xe thân kín gần camera che; cần phân xử lớp và tâm |
-| L3 | 29 | 1 trên `s03f54`, CVAT #4088: `E7/R_CENTER_OFFSET` | Camera thấy Bus bị cây bụi che một phần; chưa đủ căn cứ dời hộp. `s03f06 #1` (Cyclist) cũng cần kiểm thủ công dù script không gắn cờ |
+| L3 | 29 | 1 trên `s03f54`, CVAT #4088: `E7/R_CENTER_OFFSET` | **Ngoại lệ đã phân xử:** `cam05/cam06` cho thấy khung ôm thân Bus sau dải cây; điểm LiDAR trong hộp gồm nhiều điểm cây phía trước, khiến trung điểm bao điểm lệch `0,466 m`. Giữ hình học. `s03f06 #1` (Cyclist) vẫn cần kiểm thủ công dù script không gắn cờ |
 | L4 | 30 | 1 trên `s04f28`, CVAT #3982: `E1/R_YAW_PCA` | Hộp Cyclist chiếu lên vùng ô tô ở nhiều camera, nhưng vật thật và góc nhìn còn mơ hồ; cần kiểm lớp, tâm và hướng trong 3D. Car mới ở `s05f24` không có cờ script |
 
-Tổng `118` hộp, `3` cờ script trên `3` hộp. Cờ script không thay cho kết quả QC5. Mẫu `qc5.csv` và chữ ký Rework trong `decision.md` thuộc **snapshot v1 120 hộp**; không dùng `4/64` hay Gold lịch sử làm điểm của snapshot rework. Để ký Release cho bản này phải hoàn tất phân xử, quét E5, lấy mẫu QC5 mới đủ hạn ngạch và đối chiếu Gold cùng phiên bản.
+Tổng `118` hộp, `3` cờ script trên `3` hộp: `1` cờ đã phân xử là ngoại lệ do che khuất, `2` cờ vẫn cần xác minh. Cờ script không thay cho kết quả QC5. Mẫu `qc5.csv` và chữ ký Rework trong `decision.md` thuộc **snapshot v1 120 hộp**; không dùng `4/64` hay Gold lịch sử làm điểm của snapshot rework. Để ký Release cho bản này phải hoàn tất phân xử, quét E5, lấy mẫu QC5 mới đủ hạn ngạch và đối chiếu Gold cùng phiên bản.
