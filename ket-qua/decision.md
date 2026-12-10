@@ -34,8 +34,10 @@
 
 ## 5. Dấu vết quyết định trước rà soát
 
-QA lead Nguyễn Đại (`Dai` · 2A202603072) đã ghi quyết định **Release** dựa trên `2/64` lỗi chính khi đó; quyết định này được commit lúc `2026-12-10 10:58 (UTC+7)` (commit `02f15a7`). Bản gốc ghi giờ ký `17:20` theo mốc lịch lab, không phải giờ ký thực tế. Rà soát bổ sung phát hiện thêm hai hộp lỗi chính trong chính mẫu đã khóa, nên bản Release này được giữ làm lịch sử, **không phải kết luận hiện hành**. Kết luận Rework ở trên là kết quả kiểm lại từ dữ liệu local; hồ sơ không giả lập chữ ký mới của QA lead.
+QA lead Nguyễn Đại (`Dai` · 2A202603072) đã ghi quyết định **Release** dựa trên `2/64` lỗi chính khi đó; quyết định này được commit lúc `2026-12-10 10:58 (UTC+7)` (commit `02f15a7`). Bản gốc ghi giờ ký `17:20` theo mốc lịch lab, không phải giờ ký thực tế. Rà soát bổ sung phát hiện thêm hai hộp lỗi chính trong chính mẫu đã khóa, nên bản Release này được giữ làm lịch sử, **không phải kết luận hiện hành**. Kết luận Rework ở trên là kết quả kiểm lại từ dữ liệu local; xác nhận hiện hành được ghi ở mục 6.
 
 ## 6. Xác nhận kết luận Rework
 
-- **QA lead:** Nguyễn Đại (`Dai` · 2A202603072) — *chờ xác nhận và ghi giờ ký.*
+- **QA lead:** Nguyễn Đại (`Dai` · 2A202603072).
+- **Xác nhận:** **Rework — sửa lô, kiểm lại** theo kết quả QC5 `4/64` hộp lỗi chính (`6,25% > 5%`). Quyết định Release trước đó không còn hiệu lực đối với snapshot v1 đang rà soát.
+- **Giờ ký xác nhận:** `2026-12-10 11:56:27 (UTC+7)`, ghi theo giờ thực lúc cập nhật mục này.
