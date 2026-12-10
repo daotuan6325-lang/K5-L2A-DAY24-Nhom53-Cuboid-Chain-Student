@@ -1,6 +1,6 @@
 # Báo cáo Sprint Script & Cổng QC · Nhóm 53
 
-> Các chỉ số recall/precision và phần rà soát v1 bên dưới là số lịch sử. Với snapshot rework 118 hộp đã xuất từ CVAT local, `checks.py` còn lần lượt `0, 2, 1, 1` cờ ở L1–L4; xem `rework_review.md`. Chưa đo recall/precision hoặc QC5 cho bản rework.
+> Các chỉ số recall/precision và phần rà soát v1 bên dưới là số lịch sử. Với snapshot rework 118 hộp đã xuất từ CVAT local, `checks.py` còn lần lượt `0, 1, 1, 1` cờ ở L1–L4; xem `rework_review.md`. Chưa đo recall/precision hoặc QC5 cho bản rework.
 
 - **Tệp script:** `ket-qua/checks.py` (7 luật: 3 luật starter + 4 luật mới do cả 4 thành viên đóng góp)
 - **Phụ trách chính:** Phan Thanh Hào (`Hao` · 2A202603165 — Script lead)
