@@ -8,11 +8,11 @@
 
 | Luật | Mã lỗi | Nguồn / Tác giả | Cơ chế kiểm tra |
 | --- | :-: | --- | --- |
-| `R_DAY` | `E2` | Starter | Kiểm tra độ lệch đáy `\|z_bottom - ground_z\| > 0.30 m` (nền ước lượng từ phân vị 5% vành ngoài 4 m). |
-| `R_SIZE` | `E3` | Starter | Kiểm tra `l, w, h` nằm ngoài khoảng Bảng 4.3 ±15%. |
+| `R_DAY` | `E2` | Starter (siết theo `ĐX-01`) | Kiểm tra độ lệch đáy `\|z_bottom - ground_z\| > 0.25 m` trong `≤ 30 m` và `> 0.30 m` ở dải `30–50 m` (nền ước lượng từ phân vị 5% vành ngoài 4 m). |
+| `R_SIZE` | `E3` | Starter (siết theo `ĐX-02` & Đơn A) | Trong `≤ 30 m`: dung sai `±5%` (`Car/Truck/Bus`) và `±10%` (`Pedestrian/Cyclist`); ở dải `30–50 m`: `±15%` theo Bảng 4.3. |
 | `R_PTS` | `E6` | Starter | Gắn cờ hộp có `< 5` điểm LiDAR bên trong. |
 | `R_OVERLAP` | `E6` | Phan Thanh Hào — `2A202603165` (`Hao`) | Tính `BEV-IoU` chính xác bằng Sutherland-Hodgman giữa các hộp lân cận; gắn cờ khi `BEV-IoU > 0.30` (hộp trùng). |
-| `R_CENTER_OFFSET` | `E7` | Nguyễn Đại — `2A202603072` (`Dai`) | Tính độ lệch ngang giữa tâm hộp và trung vị cụm điểm vật thể (`z > ground_z + 0.20 m`); gắn cờ khi lệch `> 30%` cạnh và `> 0.35 m`. |
+| `R_CENTER_OFFSET` | `E7` | Nguyễn Đại — `2A202603072` (`Dai`) | Tính độ lệch ngang giữa tâm hộp và trung vị cụm điểm vật thể (`z > ground_z + 0.20 m`); gắn cờ khi lệch `> 30%` cạnh và `> 0.30 m` (khớp `R-N53-03`). |
 | `R_YAW_PCA` | `E1` | Đào Quang Tuấn — `2A202603194` (`Tuan`) | Tính trục chính PCA 2D trên cụm điểm có `≥ 12` điểm và tỷ số trị riêng `λ1/λ2 ≥ 2.5`; gắn cờ khi góc lệch `> 30°` (mod `π`). |
 | `R_GROUND_RATIO` | `E6` | Nguyễn Thanh Thản — `2A202603202` (`Than`) | Bắt hộp ma sát đất (vẫn có `≥ 5` điểm nên lọt `R_PTS`): `≥ 85%` điểm có `z ≤ ground_z + 0.20 m` và dải cao `(p95 - p05) < 0.35 m` với `h ≥ 1.0 m`. |
 
@@ -65,4 +65,5 @@
   - `R_DAY` (`E2`): recall `1/1 = 1.000`, precision `1/3 = 0.333` (2 cờ chưa khớp đến từ hộp đồng thuận sai `s02f04 #3` ở `r2_L2_T` và `r2_L2_K1`).
   - `R_SIZE` (`E3`): recall `1/1 = 1.000`, precision `1/1 = 1.000`.
   - `E1` (`0/1`, precision `null` vì `0/0`) và `E8` (`0/2`, precision `null` vì `0/0`): lỗi `E1` còn lại nằm trên `Cyclist` có tỷ lệ trị riêng `< 2.5`, còn `E8` cần đối chiếu camera.
-- **Kết luận:** Cổng QC (`checks.py`) loại bỏ hoàn toàn nhóm lỗi cơ học rõ rệt (`E2`, `E3`, `E6`: recall `100%` ở vòng 1), giúp người kiểm vòng 2 dồn thời gian soát các lỗi cần camera (`E1` ngược đầu, `E4` lớp, `E8` che khuất).
+- **Đối chiếu cổng QC trên bộ snapshot v1 cuối (`r2_L{1..4}_K2.csv`, sau khi đồng bộ ngưỡng v1):** Còn `4` cờ trên tổng `120` hộp (`r2_L3_K2`: `0` cờ; `r2_L1_K2`: `1` cờ `R_CENTER_OFFSET` tại `s01f30 #5` và `r2_L4_K2`: `1` cờ `R_YAW_PCA` tại `s04f28 #1` đều đã xác minh là cụm điểm khuyết một mặt chữ L; `r2_L2_K2`: `2` cờ `R_DAY`/`R_CENTER_OFFSET` trên chính hộp đồng thuận sai `s02f04 #3` đã phân tích trong `gold_report.md`).
+- **Kết luận:** Cổng QC (`checks.py`, đồng bộ 100% ngưỡng `guideline_v1.md`) loại bỏ hoàn toàn nhóm lỗi cơ học rõ rệt (`E2`, `E3`, `E6`: recall `100%` ở vòng 1), giúp người kiểm vòng 2 dồn thời gian soát các lỗi cần camera (`E1` ngược đầu, `E4` lớp, `E8` che khuất).

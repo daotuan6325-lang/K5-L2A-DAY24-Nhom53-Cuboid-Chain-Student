@@ -115,8 +115,8 @@ class Context:
             return None
         return ground
 
-    def size_range(self, cls):
-        return tuple((low * 0.85, high * 1.15) for low, high in SIZES[cls])
+    def size_range(self, cls, tol=0.15):
+        return tuple((low * (1.0 - tol), high * (1.0 + tol)) for low, high in SIZES[cls])
 
     def neighbors(self, box, radius):
         return [other for other in self.boxes if other["id"] != box["id"]
@@ -126,13 +126,22 @@ class Context:
 # --- 3 luật mẫu (starter) ---
 
 def rule_day(box, ctx):
+    """[R-N53-02 · v1] Đáy hộp lệch <= 0.25 m trong <= 30 m và <= 0.30 m ở dải 30–50 m."""
     ground = ctx.ground_z(box)
     bottom = box["z"] - box["h"] / 2
-    return ["E2"] if ground is not None and abs(bottom - ground) > 0.3 else []
+    dist = math.hypot(box["x"], box["y"])
+    max_gap = 0.25 if dist <= 30.0 else 0.30
+    return ["E2"] if ground is not None and abs(bottom - ground) > max_gap else []
 
 
 def rule_size(box, ctx):
-    bounds = ctx.size_range(box["cls"])
+    """[R-N53-03 · v1 & Đơn A] Trong <= 30 m: ±5% (Car/Truck/Bus), ±10% (Pedestrian/Cyclist); 30–50 m: ±15%."""
+    dist = math.hypot(box["x"], box["y"])
+    if dist <= 30.0:
+        tol = 0.05 if box["cls"] in ("Car", "Truck", "Bus") else 0.10
+    else:
+        tol = 0.15
+    bounds = ctx.size_range(box["cls"], tol=tol)
     return ["E3"] if any(not low <= box[axis] <= high
                           for axis, (low, high) in zip(("l", "w", "h"), bounds)) else []
 
@@ -170,8 +179,8 @@ def rule_center_offset(box, ctx):
     local_v = -s * dx + c * dy
     du = abs(float(np.median(local_u)))
     dv = abs(float(np.median(local_v)))
-    # Lệch trung vị cụm điểm vượt 30% chiều dài/rộng và > 0.35 m theo thực tế
-    if (du > 0.30 * box["l"] and du > 0.35) or (dv > 0.30 * box["w"] and dv > 0.35):
+    # Lệch trung vị cụm điểm vượt 30% chiều dài/rộng và > 0.30 m theo guideline v1 (R-N53-03)
+    if (du > 0.30 * box["l"] and du > 0.30) or (dv > 0.30 * box["w"] and dv > 0.30):
         return ["E7"]
     return []
 
