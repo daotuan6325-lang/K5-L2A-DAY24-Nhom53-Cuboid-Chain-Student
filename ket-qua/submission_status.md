@@ -2,6 +2,10 @@
 
 Kiểm lại ngày 10/12/2026 (UTC+7). Hồ sơ hình thức đã có các tệp yêu cầu trong `SUBMISSION.md`; `present.pdf` gồm 5 slide và có nguồn biên tập `present_source.html`. Bản PDF dùng bảng và chữ, không chứa ảnh camera, BEV hay Gold gốc.
 
+## Exit ticket
+
+Phiếu lưu chung ở [`exit_ticket.md`](exit_ticket.md), liên kết tới ba câu hỏi trong hướng dẫn lab và có dòng trả lời riêng cho cả bốn thành viên. Hiện chưa có lựa chọn hoặc xác nhận của từng người, nên chưa tính điểm Exit ticket. Coach vẫn quyết định cách thu bài chính thức theo `SUBMISSION.md`.
+
 ## Phạm vi kết quả
 
 | Bộ dữ liệu | Bằng chứng đã có | Kết luận có thể nêu |
@@ -15,6 +19,6 @@ Kiểm lại ngày 10/12/2026 (UTC+7). Hồ sơ hình thức đã có các tệp
 1. Xác minh vật thể/hình học của hộp L2 `s02f04` CVAT #4034 và hình học Car mới L4 `s05f24` CVAT #4092 trên CVAT/Gold.
 2. Quét lại E5 theo frame và lấy mẫu QC5 mới trên đúng snapshot 117 hộp; ghi quyết định mới với giờ ký thực sau khi có kết quả.
 3. Nhờ Coach đối chiếu Gold trên đúng phiên bản được chấm và giải thích mâu thuẫn giữa bảng Gold lịch sử với các hộp sai vật đã xác nhận.
-4. Mỗi thành viên nộp URL fork Public trên LMS và hoàn thành exit ticket riêng; đây là bước ngoài hồ sơ Git.
+4. Mỗi thành viên điền và xác nhận dòng của mình trong `exit_ticket.md`, nộp URL fork Public trên LMS và hoàn thành cách thu Exit ticket riêng nếu Coach yêu cầu.
 
 Không sửa số Gold, không chuyển chữ ký Rework của v1 sang snapshot mới, không ghi nhận Release khi các điều kiện trên chưa hoàn thành.
