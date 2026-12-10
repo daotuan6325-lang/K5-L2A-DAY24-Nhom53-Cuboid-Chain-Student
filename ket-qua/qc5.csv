@@ -31,7 +31,7 @@ QC-029,L2,s02f44,4,Cyclist,25.1,dung,,,,no,"đạt hướng, đáy, kích thư�
 QC-030,L2,s02f44,2,Cyclist,20.2,dung,,,,no,"đạt hướng, đáy, kích thước và lớp theo guideline v1"
 QC-031,L2,s02f04,5,Pedestrian,32.9,dung,,,,no,"đạt hướng, đáy, kích thước và lớp theo guideline v1"
 QC-032,L2,s02f22,5,Cyclist,26.1,dung,,,,no,"đạt hướng, đáy, kích thước và lớp theo guideline v1"
-QC-033,L3,s03f06,1,Cyclist,45.8,sai,E7,chinh,R-N53-03,no,"tâm hộp lệch nhẹ ~0,38 m ở dải >30 m"
+QC-033,L3,s03f06,1,Cyclist,45.8,sai,E6,chinh,R-N53-04,no,"rà soát camera cam08/cam09 và 21 điểm trong hộp: điểm chiếu lên bụi cây, không thấy Cyclist tại vùng này; hộp ma trong snapshot v1"
 QC-034,L3,s03f45,2,Truck,33.8,dung,,,,no,"đạt hướng, đáy, kích thước và lớp theo guideline v1"
 QC-035,L3,s03f35,5,Truck,42.1,dung,,,,no,"đạt hướng, đáy, kích thước và lớp theo guideline v1"
 QC-036,L3,s03f25,1,Cyclist,24.9,dung,,,,no,"đạt hướng, đáy, kích thước và lớp theo guideline v1"

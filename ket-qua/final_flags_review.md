@@ -1,6 +1,8 @@
 # Rà soát cờ trên snapshot v1 sau K2 · Nhóm 53
 
-> Bảng dưới ghi kết quả trên **snapshot v1 đã khóa**. Sau đó đã tái tạo task CVAT, xóa ba hộp và xuất bản rework riêng; trạng thái mới và các ca còn mở nằm trong `rework_review.md`. Không đọc cột “Chờ QA” dưới đây như trạng thái của bản rework.
+> Bảng dưới ghi kết quả trên **snapshot v1 đã khóa**. Sau đó đã tái tạo task CVAT, xóa bốn hộp và xuất bản rework riêng; trạng thái mới và các ca còn mở nằm trong `rework_review.md`. Không đọc cột “Chờ QA” dưới đây như trạng thái của bản rework.
+
+> Rà soát tiếp sau khi tái tạo task: `QC-033` (`s03f06 #1`) được phân loại lại từ `E7` sang `E6` hộp ma sau khi chiếu 21 điểm trong hộp lên bụi cây ở `cam08/cam09`; không thấy Cyclist tại đó. Tổng lỗi chính của mẫu v1 vẫn là `4/64`. CVAT rework đã xóa hộp này; ảnh đối chiếu chỉ lưu local.
 
 Chạy `ket-qua/checks.py` trên bốn snapshot `r2_L{1..4}_K2.csv` với Data-VF local sau khi cập nhật luật v1: **7 cờ trên 6 hộp**. Các số đo dưới đây do script tính lại; hình BEV/Side và ảnh camera chỉ được xem trên máy local, không đưa vào fork Public theo `RULES.md`. Sau rà soát sâu, hai hộp trong mẫu QC5 được xác nhận lỗi chính và đã cập nhật `qc5.csv`; các cờ còn lại chưa được coi là lỗi thật chỉ vì script báo.
 
