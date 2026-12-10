@@ -7,9 +7,9 @@ Phiếu lưu cùng hồ sơ nhóm trong repo. Ba câu trắc nghiệm ở [mục
 | Nguyễn Thanh Thản | `2A202603202` | Chưa ghi | Chưa ghi | Chưa ghi | Chưa xác nhận |
 | Phan Thanh Hào | `2A202603165` | Chưa ghi | Chưa ghi | Chưa ghi | Chưa xác nhận |
 | Đào Quang Tuấn | `2A202603194` | Chưa ghi | Chưa ghi | Chưa ghi | Chưa xác nhận |
-| Nguyễn Đại | `2A202603072` | **B** | **B** | **B** | Trợ lý đã điền đáp án theo yêu cầu; Nguyễn Đại chưa tự xác nhận |
+| Nguyễn Đại | `2A202603072` | **B** | **B** | **B** | **Đã xác nhận — Nguyễn Đại, 2026-12-10 14:27:52 (UTC+7)** |
 
-**Căn cứ cho dòng Nguyễn Đại:** Câu 1: chênh yaw nhỏ nhất là `170° > 90°`, thuộc `E1` ngược đầu. Câu 2: K1 làm hộp từ đúng thành sai nên là `gây thêm +1`, dù K2 đã sửa. Câu 3: IAA cao chỉ cho biết các lượt giống nhau; hộp vẫn có thể sai so với Gold.
+**Căn cứ cho dòng Nguyễn Đại:** Câu 1: chênh yaw nhỏ nhất là `170° > 90°`, thuộc `E1` ngược đầu. Câu 2: K1 làm hộp từ đúng thành sai nên là `gây thêm +1`, dù K2 đã sửa. Câu 3: IAA cao chỉ cho biết các lượt giống nhau; hộp vẫn có thể sai so với Gold. Nguyễn Đại xác nhận trực tiếp trong chat lúc cập nhật phiếu.
 
 **Cách hoàn thành:** Mỗi thành viên thay ba ô “Chưa ghi” bằng lựa chọn của mình và thay ô cuối bằng `Đã xác nhận — tên, ngày giờ (UTC+7)`. Không ghi điểm tự chấm; Coach quyết định điểm Exit ticket (tối đa 7 điểm).
 
