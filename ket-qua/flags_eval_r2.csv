@@ -1,0 +1,7 @@
+snapshot,frame,box_id,ma_loi,luat,khop_audit
+r2_L1_T.csv,s01f05,2,E2,R_DAY,1
+r2_L2_K1.csv,s02f04,3,E2,R_DAY,0
+r2_L2_K1.csv,s02f04,3,E7,R_CENTER_OFFSET,0
+r2_L2_T.csv,s02f04,3,E2,R_DAY,0
+r2_L2_T.csv,s02f04,3,E7,R_CENTER_OFFSET,0
+r2_L2_T.csv,s02f04,4,E3,R_SIZE,1
