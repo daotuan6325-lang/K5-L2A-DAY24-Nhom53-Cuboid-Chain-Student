@@ -13,10 +13,10 @@
   "audit_ngoai_mau": {
     "E5": 1
   },
-  "co": 33,
+  "co": 35,
   "khop": 20,
   "recall": 0.741,
-  "precision_toi_thieu": 0.606,
+  "precision_toi_thieu": 0.571,
   "theo_ma_loi": {
     "E1": {
       "audit": 5,
@@ -48,10 +48,10 @@
     },
     "E7": {
       "audit": 4,
-      "co": 3,
+      "co": 5,
       "khop": 1,
       "recall": 0.25,
-      "precision_toi_thieu": 0.333
+      "precision_toi_thieu": 0.2
     },
     "E8": {
       "audit": 1,
@@ -63,9 +63,9 @@
   },
   "theo_luat": {
     "R_CENTER_OFFSET": {
-      "co": 3,
+      "co": 5,
       "khop": 1,
-      "precision_toi_thieu": 0.333
+      "precision_toi_thieu": 0.2
     },
     "R_DAY": {
       "co": 12,

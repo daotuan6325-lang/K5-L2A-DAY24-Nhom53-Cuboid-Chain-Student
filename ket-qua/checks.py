@@ -135,7 +135,11 @@ def rule_day(box, ctx):
 
 
 def rule_size(box, ctx):
-    """[R-N53-03 · v1 & Đơn A] Trong <= 30 m: ±5% (Car/Truck/Bus), ±10% (Pedestrian/Cyclist); 30–50 m: ±15%."""
+    """Flag dimensions outside the class envelope; object-relative error needs visual review.
+
+    The 5/10/15% margin applies to the class range, not to the unknown true
+    dimensions of this particular object. It cannot certify Đơn A by itself.
+    """
     dist = math.hypot(box["x"], box["y"])
     if dist <= 30.0:
         tol = 0.05 if box["cls"] in ("Car", "Truck", "Bus") else 0.10
@@ -163,7 +167,14 @@ def rule_overlap(box, ctx):
 
 
 def rule_center_offset(box, ctx):
-    """[R-N53-03] Bắt hộp lệch tâm rõ so với cụm điểm LiDAR bên trong (E7)."""
+    """[R-N53-03] Flag a box whose observed point envelope is off center (E7).
+
+    Point density is uneven across visible faces, so the point median is not
+    a reliable object center by itself. The 0.30 m envelope check applies
+    when points span at least 80% of both axes. With less coverage, require
+    a stronger median displacement (30% of one box axis) to flag a candidate.
+    Occluded objects still need visual judgment.
+    """
     pts = ctx.points_in_box(box)
     if len(pts) < 8:
         return []
@@ -177,10 +188,16 @@ def rule_center_offset(box, ctx):
     c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
     local_u = c * dx + s * dy
     local_v = -s * dx + c * dy
-    du = abs(float(np.median(local_u)))
-    dv = abs(float(np.median(local_v)))
-    # Lệch trung vị cụm điểm vượt 30% chiều dài/rộng và > 0.30 m theo guideline v1 (R-N53-03)
-    if (du > 0.30 * box["l"] and du > 0.30) or (dv > 0.30 * box["w"] and dv > 0.30):
+    u_low, u_high = np.percentile(local_u, (5, 95))
+    v_low, v_high = np.percentile(local_v, (5, 95))
+    du = float((u_low + u_high) / 2)
+    dv = float((v_low + v_high) / 2)
+    wide_coverage = (u_high - u_low >= 0.80 * box["l"]
+                     and v_high - v_low >= 0.80 * box["w"])
+    envelope_offset = wide_coverage and math.hypot(du, dv) > 0.30
+    strong_offset = (abs(float(np.median(local_u))) > max(0.30, 0.30 * box["l"])
+                     or abs(float(np.median(local_v))) > max(0.30, 0.30 * box["w"]))
+    if envelope_offset or strong_offset:
         return ["E7"]
     return []
 

@@ -1,8 +1,13 @@
-# Báo cáo đối chiếu Gold · Nhóm 53
+# Báo cáo đối chiếu Gold đã ghi · Nhóm 53
+
+> **Trạng thái hiện tại: cần đối chiếu lại.** Mẫu QC5 đã được cập nhật thành `4/64` lỗi chính và quyết định **Rework**. Các điểm Gold dưới đây là số đã ghi trước khi phát hiện thêm `QC-043` và `QC-054`; không dùng để khẳng định chất lượng của lô hiện tại hoặc snapshot sau sửa.
 
 - **Bộ snapshot v1 đem chấm:** `ket-qua/snapshots/r2_L{1,2,3,4}_K2.csv` (cùng bộ đã khóa ở QC 5, SHA256: `ef736e7443acc7870061a5db6e0cb990c20ced44ce946101d4a93da02fee990b`)
 - **Tổng số hộp Gold trong 50 m:** `120` hộp (`24` frame) · **Tổng số hộp v1 của nhóm:** `120` hộp
 - **Lưu ý bảo mật:** Không lưu dữ liệu Gold gốc trong repo Public; bảng dưới chỉ ghi lại số liệu tổng hợp công bố ở T8.
+- **Trạng thái sau rà soát QC5:** Số Gold dưới đây là **bảng đã ghi theo Coach công bố cho snapshot v1 ban đầu**, không thể tái tính độc lập vì Gold gốc không nằm trong repo. Chạy lại script cũ trên Data-VF local tạo JSON giống hệt bản đã commit, nên nguồn này rất có khả năng là bộ đã dùng trước đây. Phép chiếu chính các điểm LiDAR trong `s03f35 #2` và `s05f24 #4` lên camera cho thấy hai lỗi chính mới trong mẫu QC5; xem `final_flags_review.md`. Vì quyết định hiện tại là **Rework**, các điểm Gold và nhận xét đạt ngưỡng dưới đây chỉ là **số lịch sử đã ghi**, không dùng để chứng nhận bản sau khi sửa lô. Cần đối chiếu Gold lại trên snapshot mới do Coach mở.
+
+**Mâu thuẫn cần làm rõ với bảng Gold đã ghi:** Bảng dưới nêu `Bus` và các lớp khác đạt F1 gần tuyệt đối, nhưng rà soát trực quan xác nhận `s03f35 #2` không có Bus tại vị trí hộp và `s05f24 #4` gán Truck cho ô tô con. Chưa có Gold gốc để xác định vì sao bảng Coach đã ghi không phản ánh hai ca này. Không tự sửa số Gold hoặc suy ra F1 mới; phải trình hai ca và snapshot v1 cho Coach đối chiếu.
 
 ## 1. Độ chính xác F1 theo lớp & Hình học (BEV-IoU ≥ 0.50)
 
