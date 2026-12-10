@@ -1,5 +1,7 @@
 # Báo cáo Sprint Script & Cổng QC · Nhóm 53
 
+> Các chỉ số recall/precision và phần rà soát v1 bên dưới là số lịch sử. Với snapshot rework 117 hộp đã xuất từ CVAT local, `checks.py` còn lần lượt `0, 2, 1, 1` cờ ở L1–L4; xem `rework_review.md`. Chưa đo recall/precision hoặc QC5 cho bản rework.
+
 - **Tệp script:** `ket-qua/checks.py` (7 luật: 3 luật starter + 4 luật mới do cả 4 thành viên đóng góp)
 - **Phụ trách chính:** Phan Thanh Hào (`Hao` · 2A202603165 — Script lead)
 - **Nguồn số liệu:** Chạy lại `scripts/script_eval.py` với `ket-qua/checks.py` hiện tại trên Data-VF local và snapshot `T`, `K1` của hai vòng; không đo recall trên `_K2` vì các lỗi audit đã được sửa. Dữ liệu gốc không lưu trong fork Public theo `RULES.md`. Kiểm tra nguồn: chạy `checks.py` bản đã commit trước khi sửa trên Data-VF này tạo JSON giống hệt bản đánh giá đã commit của cả hai vòng. Phép chiếu điểm LiDAR lên camera phát hiện thêm hai lỗi chính trong mẫu QC5; xem `final_flags_review.md`.

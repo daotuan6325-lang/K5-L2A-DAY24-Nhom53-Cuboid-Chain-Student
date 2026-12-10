@@ -8,6 +8,8 @@
 - **SHA256 danh sách frame (`local/frames.txt`):** `d9afd6a889326c0b567923a4d91d3dbae69b5b1b59b35da567f0946968885abf`
 - **Cấu hình pre-label chung:** PointPillars Day 14 (`best_config.json`, ngưỡng score `0.35`, phạm vi `≤ 50 m`)
 
+**Lưu ý về task ID:** Bảng vai trò bên dưới ghi ID task của hồ sơ lịch sử. Trên CVAT local hiện tại không tìm thấy #101–104; ngày 2026-12-10 đã tái tạo bốn task từ Data-VF và snapshot v1 với ID `L1 #36`, `L2 #37`, `L3 #38`, `L4 #35`. Dấu vết tái tạo và snapshot sau sửa nằm trong `rework_review.md`; không coi ID mới là bằng chứng của phiên làm việc lịch sử.
+
 ## Thành viên và vai phụ trách cố định
 
 | STT | Họ và tên | MSSV | Bí danh | Vai phụ trách cố định | Task CVAT (mã phần việc) |

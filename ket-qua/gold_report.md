@@ -2,6 +2,8 @@
 
 > **Trạng thái hiện tại: cần đối chiếu lại.** Mẫu QC5 đã được cập nhật thành `4/64` lỗi chính và quyết định **Rework**. Các điểm Gold dưới đây là số đã ghi trước khi phát hiện thêm `QC-043` và `QC-054`; không dùng để khẳng định chất lượng của lô hiện tại hoặc snapshot sau sửa.
 
+**Bản sau sửa:** `snapshots/rework_L{1,2,3,4}_K2.csv` có 117 hộp, chưa có bảng Gold mới từ Coach. Xem `rework_review.md`. Mọi F1 và sai số dưới đây chỉ thuộc bảng lịch sử của snapshot v1, không chuyển sang bản 117 hộp.
+
 - **Bộ snapshot v1 đem chấm:** `ket-qua/snapshots/r2_L{1,2,3,4}_K2.csv` (cùng bộ đã khóa ở QC 5, SHA256: `ef736e7443acc7870061a5db6e0cb990c20ced44ce946101d4a93da02fee990b`)
 - **Tổng số hộp Gold trong 50 m:** `120` hộp (`24` frame) · **Tổng số hộp v1 của nhóm:** `120` hộp
 - **Lưu ý bảo mật:** Không lưu dữ liệu Gold gốc trong repo Public; bảng dưới chỉ ghi lại số liệu tổng hợp công bố ở T8.

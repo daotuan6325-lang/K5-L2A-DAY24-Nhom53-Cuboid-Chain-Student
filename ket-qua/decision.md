@@ -5,7 +5,7 @@
 ## 1. Phạm vi và phiên bản
 
 - **Lô:** `LOT-DAY24-NHOM53` · `K5-L2A` · 24 frame, 4 phần việc (`L1–L4`).
-- **Task:** `DAY24-NHOM53-L1` (#101), `L2` (#102), `L3` (#103), `L4` (#104).
+- **Task ghi trong hồ sơ gốc:** `DAY24-NHOM53-L1` (#101), `L2` (#102), `L3` (#103), `L4` (#104). Các ID này không tồn tại trên CVAT local hiện mở; task tái tạo có ID khác, ghi ở mục 7.
 - **SHA256 danh sách frame:** `d9afd6a889326c0b567923a4d91d3dbae69b5b1b59b35da567f0946968885abf`.
 - **Bộ snapshot v1 dùng QC:** `ket-qua/snapshots/r2_L{1,2,3,4}_K2.csv`, 120 cuboid trong `≤ 50 m`; SHA256 ghép tên tệp và nội dung: `ef736e7443acc7870061a5db6e0cb990c20ced44ce946101d4a93da02fee990b`.
 - **Quy tắc:** `guideline_v1.md`; chỉ `ĐX-01`, `ĐX-02`, `ĐX-03` đã duyệt. `ĐX-04` chưa áp dụng.
@@ -30,7 +30,7 @@
 2. **`20 × 4 = 80 > 64`**, tương đương tỷ lệ lỗi chính `4/64 = 6,25% > 5%` ⇒ **Rework** theo `docs/qc5.html`.
 3. Các ca chờ phân xử vẫn phải kiểm; chúng có thể làm số lỗi tăng thêm nhưng không thể đổi kết luận hiện tại thành Release.
 
-**Việc tiếp theo:** Sửa `QC-043` và `QC-054` trên task CVAT, kiểm lại các hộp trong `final_flags_review.md`, xuất snapshot mới và lấy mẫu QC5 lại trên đúng phiên bản đó. Sau khi khóa phiên bản mới, chạy lại script, quyết định QC5 và đối chiếu Gold trên cùng bộ snapshot. Không dùng các số Gold cũ như điểm xác minh cho bản đã sửa.
+**Việc tiếp theo:** Đã sửa một phần trên task CVAT tái tạo và xuất snapshot rework; xem mục 7. Cần phân xử các hộp còn mơ hồ, gán lại ô tô ở `s05f24` nếu đủ căn cứ, lấy mẫu QC5 mới và đối chiếu Gold trên đúng phiên bản đó. Không dùng các số Gold cũ như điểm xác minh cho bản đã sửa.
 
 ## 5. Dấu vết quyết định trước rà soát
 
@@ -41,3 +41,11 @@ QA lead Nguyễn Đại (`Dai` · 2A202603072) đã ghi quyết định **Releas
 - **QA lead:** Nguyễn Đại (`Dai` · 2A202603072).
 - **Xác nhận:** **Rework — sửa lô, kiểm lại** theo kết quả QC5 `4/64` hộp lỗi chính (`6,25% > 5%`). Quyết định Release trước đó không còn hiệu lực đối với snapshot v1 đang rà soát.
 - **Giờ ký xác nhận:** `2026-12-10 11:56:27 (UTC+7)`, ghi theo giờ thực lúc cập nhật mục này.
+
+## 7. Bổ sung sau khi tái tạo task CVAT
+
+Trên CVAT local đang chạy, bốn task mới là `L1 #36`, `L2 #37`, `L3 #38`, `L4 #35` (mỗi task 6 frame, 30 Shape cuboid khi nhập từ snapshot v1). Đây là **task tái tạo**, không phải bằng chứng các task #101–104 lịch sử vẫn tồn tại. Đã xóa ba hộp không khớp vật thể quan sát được: `L1 s01f30 #5` (Cyclist trên bụi cây), `L3 s03f35 #2` (Bus trên bụi cây), `L4 s05f24 #4` (Truck có khung phủ bụi cây và ô tô con). Không ghi các thao tác này thành audit của vòng 2 đã khóa.
+
+Snapshot mới `snapshots/rework_L{1,2,3,4}_K2.csv` có lần lượt `29, 30, 29, 29` hộp (`117` tổng); SHA256 ghép tên tệp và nội dung là `81f977f57dca7b6d84f819f8f49bf8f32220803b3fd16a90696203d39d7803fd`. Chạy lại `checks.py` cho bản này cho `0, 2, 1, 1` cờ theo L1–L4. Chi tiết và ca chưa thể xác nhận nằm trong `rework_review.md`.
+
+**Trạng thái nghiệm thu:** Quyết định Rework ký ở mục 6 áp dụng cho snapshot v1. Bản rework chưa có mẫu QC5 mới, chưa đối chiếu Gold và còn ca cần phân xử; **chưa ký Release** cho bản này. Giờ ký ở mục 6 là dấu vết lịch sử, không được coi là giờ ký cho snapshot mới.
