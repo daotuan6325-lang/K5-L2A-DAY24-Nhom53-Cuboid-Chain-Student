@@ -1,0 +1,9 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s01f20,F-01,khong_phat_hien,,,,,R-N53-06,đối chiếu 4 view LiDAR + camera trong 50 m,Dai,,"quét toàn bộ 360° bán kính 50 m (frame bẫy), không phát hiện E5"
+L1,s01f50,F-02,khong_phat_hien,,,,,R-N53-06,đối chiếu 4 view LiDAR + camera trong 50 m,Dai,,"quét đủ các cụm điểm >30 m, không phát hiện E5"
+L2,s02f22,F-03,khong_phat_hien,,,,,R-N53-06,đối chiếu 4 view LiDAR + camera trong 50 m,Dai,,"quét vùng che khuất cạnh xe đỗ (frame bẫy), không phát hiện E5"
+L2,s02f52,F-04,khong_phat_hien,,,,,R-N53-06,đối chiếu 4 view LiDAR + camera trong 50 m,Than,,"quét dải 0–50 m, không phát hiện vật thiếu hộp"
+L3,s03f25,F-05,khong_phat_hien,,,,,R-N53-06,đối chiếu 4 view LiDAR + camera trong 50 m,Dai,,"quét frame bẫy có mật độ điểm thay đổi, không phát hiện E5"
+L3,s03f54,F-06,khong_phat_hien,,,,,R-N53-06,đối chiếu 4 view LiDAR + camera trong 50 m,Hao,,"quét đủ cụm điểm ≥ 5 điểm trong 50 m, không phát hiện E5"
+L4,s05f24,F-07,khong_phat_hien,,,,,R-N53-06,đối chiếu 4 view LiDAR + camera trong 50 m,Dai,,"quét frame bẫy có xe ở dải 30–50 m, không phát hiện E5"
+L4,s05f40,F-08,khong_phat_hien,,,,,R-N53-06,đối chiếu 4 view LiDAR + camera trong 50 m,Tuan,,"quét toàn bộ vùng đường phía trước/sau, không phát hiện E5"

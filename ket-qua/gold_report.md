@@ -1,0 +1,55 @@
+# Báo cáo đối chiếu Gold · Nhóm 53
+
+- **Bộ snapshot v1 đem chấm:** `ket-qua/snapshots/r2_L{1,2,3,4}_K2.csv` (cùng bộ đã khóa ở QC 5, SHA256: `ef736e7443acc7870061a5db6e0cb990c20ced44ce946101d4a93da02fee990b`)
+- **Tổng số hộp Gold trong 50 m:** `120` hộp (`24` frame) · **Tổng số hộp v1 của nhóm:** `120` hộp
+- **Lưu ý bảo mật:** Không lưu dữ liệu Gold gốc trong repo Public; bảng dưới chỉ ghi lại số liệu tổng hợp công bố ở T8.
+
+## 1. Độ chính xác F1 theo lớp & Hình học (BEV-IoU ≥ 0.50)
+
+| Lớp | Số hộp Gold | Số hộp v1 | TP | FP | FN | Precision | Recall | F1 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| `Car` | 9 | 10 | 9 | 1 | 0 | `0.9000` | `1.0000` | `0.9474` |
+| `Truck` | 29 | 28 | 28 | 0 | 1 | `1.0000` | `0.9655` | `0.9825` |
+| `Bus` | 14 | 14 | 14 | 0 | 0 | `1.0000` | `1.0000` | `1.0000` |
+| `Cyclist` | 59 | 59 | 59 | 0 | 0 | `1.0000` | `1.0000` | `1.0000` |
+| `Pedestrian` | 9 | 9 | 9 | 0 | 0 | `1.0000` | `1.0000` | `1.0000` |
+| **Tổng / Trung bình có trọng số** | **120** | **120** | **119** | **1** | **1** | — | — | **`0.9918`** |
+
+### Chỉ số hình học & hướng đầu (đối chiếu tiêu chí Rubric)
+
+| Chỉ số | Kết quả v1 | Ngưỡng tối đa Rubric | Đánh giá |
+| --- | :-: | :-: | --- |
+| F1 có trọng số theo số hộp Gold | **`0.9918`** | `≥ 0.85` (15/15 điểm) | Đạt mức tối đa |
+| Số ca ngược đầu (`yaw` lệch `> 90°`) | **`0` ca** | `0` ca (4/4 điểm) | Đạt mức tối đa |
+| Sai số đáy trung bình | **`0.0275 m`** | `≤ 0.20 m` | Đạt mức tối đa |
+| Sai số kích thước trung bình (max 3 chiều) | **`2.25%`** | `≤ 15%` (4/4 điểm) | Đạt mức tối đa |
+| Cặp có `0.50 ≤ BEV-IoU < 0.70` (`E7` theo Gold) | **`0` ca** | Ghi riêng đánh giá hình học | Đạt chuẩn hình học |
+
+## 2. Chuyển tiếp giữa các lượt (`T → K1` và `K1 → K2`) theo Gold
+
+Tổng hợp trên cả 2 vòng kiểm chéo (`audit_log_r1.csv` + `audit_log_r2.csv` đối chiếu Gold):
+
+| Chặng chuyển tiếp | Bắt thật (`sai → đúng`) | Gây thêm (`đúng → sai`) | Bỏ lọt (`sai → sai`) | Ghi chú |
+| --- | :-: | :-: | :-: | --- |
+| Vòng 1 · `T → K1` | **21** | **2** | **6** *(5 K2 bắt + 1 đồng thuận sai)* | K1 gây thêm `E3` (`s01f50 #5`, Phan Thanh Hào — `2A202603165`) và `E2` (`s03f54 #5`, Nguyễn Đại — `2A202603072`) |
+| Vòng 1 · `K1 → K2` | **7** | **0** | **1** *(ca `s02f04 #3`)* | K2 bắt sạch cả 5 lỗi K1 bỏ lọt và 2 lỗi K1 gây thêm |
+| Vòng 2 · `T → K1` | **4** | **0** | **3** *(2 `E8` K2 bắt + 1 `s02f04 #3`)* | Nhờ cổng QC và `guideline_v1`, `0` ca kiểm quá tay |
+| Vòng 2 · `K1 → K2` | **2** | **0** | **1** *(ca `s02f04 #3`)* | Không còn lỗi hình học hay ngược đầu sót lại |
+
+## 3. Hiệu suất dây chuyền & Chi phí sửa pre-label (`scripts/prelabel.py cost`)
+
+- **Thời gian gán và kiểm 2 vòng:** `45 phút (T3) + 40 phút (T6) = 85 phút`.
+- **Hiệu suất hoàn thành:** `120 cuboid × 60 / 85 phút` = **`84.7 cuboid/giờ`** (trung bình `21.2 cuboid/giờ/người`).
+- **Số hộp trong phạm vi `≤ 30 m`:** `r0` (pre-label) có `80` hộp → `v1` có `82` hộp (tăng `+2` hộp do tác giả và K1 bổ sung các vật bị PointPillars bỏ sót gần xe và xóa hộp ma).
+- **Chi phí sửa pre-label (`0.3×xóa + 1×thêm + 0.5×sửa`) trên cả 4 phần việc (`r0 → r2_K2`):**
+  - `L1`: giữ `22`, sửa `3`, xóa `5`, thêm `5` → chi phí `8.0`, tiết kiệm **`73.3%`**
+  - `L2`: giữ `22`, sửa `5`, xóa `3`, thêm `3` → chi phí `6.4`, tiết kiệm **`78.7%`**
+  - `L3`: giữ `22`, sửa `4`, xóa `4`, thêm `4` → chi phí `7.2`, tiết kiệm **`76.0%`**
+  - `L4`: giữ `22`, sửa `4`, xóa `4`, thêm `4` → chi phí `7.2`, tiết kiệm **`76.0%`**
+  - **Trung bình toàn nhóm:** Tiết kiệm **`76.0%`** công so với vẽ tay từ đầu (`28.8` đơn vị công thay vì `120`).
+
+## 4. Ba nhận xét có số liệu rút ra từ Gold
+
+1. **Lỗi còn sót sau v1 tập trung ở ranh giới phân lớp `Car/Truck` dải xa:** Trong `120` hộp v1, chỉ còn đúng `1` cặp sai lớp (`L2 · s02f04 #3`: Gold là `Truck`, v1 là `Car`), làm `Car` có `1 FP` (`F1 = 0.9474`) và `Truck` có `1 FN` (`F1 = 0.9825`), trong khi `Bus`, `Cyclist`, `Pedestrian` đều đạt `F1 = 1.0000`.
+2. **Thao tác kiểm quá tay ở K1 có thể tạo lỗi mới (`2` ca ở Vòng 1):** Ở vòng 1, K1 sửa quá tay gây thêm `2` lỗi (`s01f50 #5` kéo dài quá cỡ thành `E3` và `s03f54 #5` nâng đáy thành `E2`). Cách phòng tránh đã chứng minh hiệu quả ở vòng 2 (`0` ca gây thêm): chỉ chỉnh đúng thuộc tính vi phạm Rule ID và chạy cổng `checks.py` ngay trước khi lưu.
+3. **Bài học "Đồng thuận cao ≠ Đúng" từ ca `s02f04 #3`:** Hộp `s02f04 #3` (`L2`, ở khoảng cách `> 25 m`) bị gán nhầm từ `Truck` sang `Car` ngay từ bước đầu và được **cả 3 người ở cả 2 vòng (Phan Thanh Hào — `2A202603165`, Đào Quang Tuấn — `2A202603194`, Nguyễn Đại — `2A202603072`) giữ nguyên** (0 dòng audit cho hộp này ở cả hai vòng). Điểm đáng chú ý là script `R_DAY` và `R_CENTER_OFFSET` đã từng gắn cờ `khop_audit=0` trên chính hộp này ở vòng 1 — cho thấy cần kiểm tra kỹ mọi cờ `khop_audit=0` bằng camera/BEV thay vì vội coi là cờ nhầm.
