@@ -1,4 +1,4 @@
 lat,frame,cvat_shape_id,ma_loi,luat,trang_thai,bang_chung
-L2,s02f04,4034,E7,R_CENTER_OFFSET,cho_phan_xu,"Cụm điểm chỉ phủ một phần vật bị che; chưa xác định được tâm thật và lớp từ camera"
+L2,s02f04,4034,E7,R_CENTER_OFFSET,cho_phan_xu,"Sau khi hạ đáy còn 55 điểm trong hộp; chỉ cam06 thấy vùng chiếu và bị xe gần camera che; chưa xác định được tâm thật và lớp"
 L3,s03f54,4088,E7,R_CENTER_OFFSET,ngoai_le_da_phan_xu,"cam05/cam06 thấy Bus sau dải cây; khung ôm thân Bus; điểm cây phía trước làm trung điểm bao điểm lệch 0.466 m"
-L4,s04f28,3982,E1,R_YAW_PCA,cho_phan_xu,"Hộp Cyclist chiếu lên vùng ô tô trong nhiều camera; cần phân biệt vật thật và hướng bằng 3D"
+L4,s04f28,3982,E7,R_CENTER_OFFSET,ngoai_le_da_phan_xu,"Đã sửa Cyclist thành Car SUV; 719 điểm trong khung; xe đỏ che một phía nên trung điểm bao điểm lệch khoảng 0.48 m"
