@@ -4,7 +4,7 @@ Kiểm lại ngày 10/12/2026 (UTC+7). Hồ sơ hình thức đã có các tệp
 
 ## Exit ticket
 
-Phiếu lưu chung ở [`exit_ticket.md`](exit_ticket.md), liên kết tới ba câu hỏi trong hướng dẫn lab và có dòng trả lời riêng cho cả bốn thành viên. Hiện chưa có lựa chọn hoặc xác nhận của từng người, nên chưa tính điểm Exit ticket. Coach vẫn quyết định cách thu bài chính thức theo `SUBMISSION.md`.
+Phiếu lưu chung ở [`exit_ticket.md`](exit_ticket.md), liên kết tới ba câu hỏi trong hướng dẫn lab và có dòng trả lời riêng cho cả bốn thành viên. Ba lựa chọn của Nguyễn Đại đã được trợ lý điền theo yêu cầu, nhưng Nguyễn Đại chưa tự xác nhận; ba thành viên khác chưa điền. Chưa tính điểm Exit ticket. Coach vẫn quyết định cách thu bài chính thức theo `SUBMISSION.md`.
 
 ## Phạm vi kết quả
 
