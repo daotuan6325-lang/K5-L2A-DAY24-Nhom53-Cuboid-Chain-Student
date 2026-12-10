@@ -1,0 +1,7 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L1,s01f05,2,Truck,Than,Tuan,2,E2,chinh,co,T,"đáy cao hơn mặt đường 0,48 m ở view bên (R-N53-02)",co
+2,L1,s01f50,4,Cyclist,Than,Hao,3,E8,nhe,co,T,sai thuộc tính occluded so với ngưỡng che khuất 20% (R-N53-04),khong
+2,L2,s02f04,4,Cyclist,Hao,Dai,2,E3,chinh,co,T,chiều dài 4.34 m vượt dải Bảng 4.3 ±15% (R-N53-03),co
+2,L3,s03f06,1,Cyclist,Tuan,Than,2,E1,chinh,co,T,yaw lệch 52° so với trục cụm điểm ở view Top (R-N53-01),khong
+2,L4,s04f08,2,Cyclist,Dai,Hao,2,E7,chinh,co,T,"tâm hộp lệch > 0,45 m so với cụm điểm LiDAR ở view Top (R-N53-03)",khong
+2,L4,s05f40,4,Cyclist,Dai,Than,3,E8,nhe,co,T,sai thuộc tính occluded so với ngưỡng che khuất 20% (R-N53-04),khong

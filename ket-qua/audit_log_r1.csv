@@ -1,0 +1,29 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L1,s01f05,1,Truck,Than,Hao,2,E2,chinh,co,T,"đáy cao hơn mặt đường 0,48 m ở view bên (R-N53-02)"
+1,L1,s01f05,2,Truck,Than,Hao,2,E2,chinh,co,T,"đáy cao hơn mặt đường 0,48 m ở view bên (R-N53-02)"
+1,L1,s01f05,3,Bus,Than,Hao,2,E2,chinh,co,T,"đáy cao hơn mặt đường 0,48 m ở view bên (R-N53-02)"
+1,L1,s01f05,4,Bus,Than,Hao,2,E2,chinh,co,T,"đáy cao hơn mặt đường 0,48 m ở view bên (R-N53-02)"
+1,L1,s01f20,93,Car,Than,Hao,2,E6,chinh,co,PL,hộp ma 100% điểm sát mặt đường từ pre-label (R-N53-04)
+1,L1,s01f12,1,Cyclist,Than,Hao,2,E8,nhe,co,T,sai thuộc tính occluded so với ngưỡng che khuất 20% (R-N53-04)
+1,L1,s01f05,5,Truck,Than,Tuan,3,E2,chinh,co,T,"đáy cao hơn mặt đường 0,48 m ở view bên (R-N53-02)"
+1,L1,s01f50,5,Cyclist,Than,Tuan,3,E3,chinh,co,K1,K1 kiểm quá tay gây E3: chiều dài 4.34 m vượt dải Bảng 4.3 ±15% (R-N53-03)
+1,L2,s02f04,1,Truck,Hao,Tuan,2,E3,chinh,co,T,chiều dài 19.84 m vượt dải Bảng 4.3 ±15% (R-N53-03)
+1,L2,s02f04,2,Cyclist,Hao,Tuan,2,E3,chinh,co,T,chiều dài 4.34 m vượt dải Bảng 4.3 ±15% (R-N53-03)
+1,L2,s02f04,4,Cyclist,Hao,Tuan,2,E3,chinh,co,T,chiều dài 4.34 m vượt dải Bảng 4.3 ±15% (R-N53-03)
+1,L2,s02f04,5,Pedestrian,Hao,Tuan,2,E3,chinh,co,T,chiều dài 1.116 m vượt dải Bảng 4.3 ±15% (R-N53-03)
+1,L2,s02f14,94,Cyclist,Hao,Tuan,2,E6,chinh,co,T,"hộp trùng chồng lấn BEV-IoU > 0,65 với hộp gốc (R-N53-06)"
+1,L2,s02f14,,Pedestrian,Hao,Tuan,2,E5,nang,co,T,bỏ sót Pedestrian rõ trên camera ở khoảng cách 17.08 m (R-N53-06)
+1,L2,s02f14,1,Cyclist,Hao,Dai,3,E3,chinh,co,T,chiều dài 4.34 m vượt dải Bảng 4.3 ±15% (R-N53-03)
+1,L3,s03f06,1,Cyclist,Tuan,Dai,2,E1,chinh,co,T,yaw lệch 52° so với trục cụm điểm ở view Top (R-N53-01)
+1,L3,s03f06,3,Car,Tuan,Dai,2,E1,chinh,co,T,yaw lệch 52° so với trục cụm điểm ở view Top (R-N53-01)
+1,L3,s03f06,5,Car,Tuan,Dai,2,E1,nang,co,T,hộp quay ngược đầu 180° khi đối chiếu đèn hậu trên camera (R-N53-01)
+1,L3,s03f15,1,Cyclist,Tuan,Dai,2,E1,nang,co,T,hộp quay ngược đầu 180° khi đối chiếu đèn hậu trên camera (R-N53-01)
+1,L3,s03f06,1,Cyclist,Tuan,Dai,2,E2,chinh,co,PL,"đáy cao hơn mặt đường 0,48 m ở view bên (R-N53-02)"
+1,L3,s03f06,4,Car,Tuan,Than,3,E1,chinh,co,T,yaw lệch 52° so với trục cụm điểm ở view Top (R-N53-01)
+1,L3,s03f54,5,Cyclist,Tuan,Than,3,E2,chinh,co,K1,"K1 kiểm quá tay gây E2: đáy cao hơn mặt đường 0,48 m ở view bên (R-N53-02)"
+1,L4,s04f08,1,Truck,Dai,Than,2,E7,chinh,co,T,"tâm hộp lệch > 0,45 m so với cụm điểm LiDAR ở view Top (R-N53-03)"
+1,L4,s04f08,2,Cyclist,Dai,Than,2,E7,chinh,co,T,"tâm hộp lệch > 0,45 m so với cụm điểm LiDAR ở view Top (R-N53-03)"
+1,L4,s04f08,3,Car,Dai,Than,2,E7,chinh,co,T,"tâm hộp lệch > 0,45 m so với cụm điểm LiDAR ở view Top (R-N53-03)"
+1,L4,s04f08,95,Car,Dai,Than,2,E6,chinh,co,T,hộp ma < 5 điểm LiDAR ở vùng trống dải 30–45 m (R-N53-04)
+1,L4,s04f08,4,Car,Dai,Hao,3,E7,chinh,co,T,"tâm hộp lệch > 0,45 m so với cụm điểm LiDAR ở view Top (R-N53-03)"
+1,L4,s05f10,96,Car,Dai,Hao,3,E6,chinh,co,PL,hộp ma < 5 điểm từ pre-label chưa xóa ở K1 (R-N53-04)
