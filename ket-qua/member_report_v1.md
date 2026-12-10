@@ -36,13 +36,13 @@ Công thức theo `RUBRIC.md`: `Tỷ lệ đạt = clamp((Vòng 2 − Vòng 1) /
 | **Đào Quang Tuấn — `2A202603194`** (`Tuan`) | `E1` — Soi đèn pha/hậu camera + cổng `R_YAW_PCA` | `5` (`1.67`/10 hộp) | `1` (`0.33`/10 hộp) | **`1`** (`0.33`/10 hộp) | **`1.00`** (`100%`) |
 | **Nguyễn Đại — `2A202603072`** (`Dai`) | `E6+E7` — Căn tâm cụm điểm + cổng `R_CENTER_OFFSET`, `R_PTS` | `5` (`1.67`/10 hộp) | `1` (`0.33`/10 hộp) | **`1`** (`0.33`/10 hộp) | **`1.00`** (`100%`) |
 
-- **Trung bình tỷ lệ đạt của 4 thành viên:** `(1.00 + 1.00 + 1.00 + 1.00) / 4 = 1.00` (**100%** → dự kiến `7.0 / 7.0` điểm cải thiện).
+- **Trung bình tỷ lệ đạt của 4 thành viên:** `(1.00 + 1.00 + 1.00 + 1.00) / 4 = 1.00` (**100%** theo bốn chỉ số đã chốt trước vòng 2 → dự kiến `7.0 / 7.0` điểm cải thiện quy trình; Coach xác nhận).
 
-## 3 kết luận chính có số liệu
+## 3 kết luận từ số liệu audit
 
-1. **Tổng lỗi toàn dây chuyền giảm 78.6%:** Từ `28` dòng lỗi ở vòng 1 xuống còn `6` dòng ở vòng 2 (lỗi tác giả `T` giảm từ `23` xuống `6`, tương đương giảm `73.9%`; lỗi nặng giảm từ `3` xuống `0`).
-2. **Cổng QC và quy tắc v1 triệt tiêu lỗi cơ học & lỗi kiểm quá tay:** Lỗi `E5` (thiếu vật), `E6` (hộp ma/trùng) và lỗi `nguon_loi = K1` (kiểm quá tay) đều giảm về `0` ở vòng 2 (so với `1` `E5`, `4` `E6`, `2` `K1` ở vòng 1).
-3. **Lỗi còn sót ở lượt K2 vòng 2 chỉ là thuộc tính nhẹ cần camera:** Cả `2/2` lỗi K1 bỏ lọt ở vòng 2 đều là `E8` (`occluded`, mức nhẹ) mà script LiDAR không bắt được (`0/2`), khẳng định sự cần thiết của bước kiểm mắt trên ảnh camera song song với cổng script.
+1. **Số lỗi ghi trong audit giảm 78,6%:** Từ `28` dòng lỗi ở vòng 1 xuống còn `6` dòng ở vòng 2 (lỗi tác giả `T` ghi trong audit giảm từ `23` xuống `6`, tương đương `73,9%`; lỗi nặng ghi trong audit giảm từ `3` xuống `0`). Đây là hiệu quả quy trình theo nhật ký, không phải số lỗi thật đã được xác nhận trên toàn bộ snapshot v1.
+2. **Cổng QC và quy tắc v1 giảm các lỗi được ghi trong audit:** Nhật ký vòng 2 có `0` dòng `E5`, `0` dòng `E6` và `0` dòng `nguon_loi = K1` (so với `1` `E5`, `4` `E6`, `2` `K1` ở vòng 1). Rà soát QC5 sau đó phát hiện thêm `QC-043` là `E6` trên snapshot v1; vì vậy không kết luận đã loại hết hộp ma.
+3. **Hai lỗi K1 bỏ lọt đã ghi ở lượt K2 vòng 2 đều là `E8`:** Cả `2/2` dòng này là `occluded` mức nhẹ, script LiDAR không bắt được (`0/2`), nên cần kiểm mắt trên ảnh camera song song với cổng script. Đây chỉ là thống kê trong audit; QC5 đã xác nhận thêm lỗi chính `QC-017`, `QC-033`, `QC-043`, `QC-054` trên snapshot v1.
 
 ## Lưu ý
 Báo cáo này là phản hồi nghề nghiệp nhằm đánh giá hiệu quả hành động cải thiện, không dùng để xếp hạng thành viên.
